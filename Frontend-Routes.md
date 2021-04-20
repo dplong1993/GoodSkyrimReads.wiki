@@ -3,7 +3,7 @@
 The components will be organized as such:
 
 * Root
-  * Provider
+    * Provider
         * App
             - NavBar
             - Main
