@@ -1,84 +1,69 @@
-# Schema
+## Schema
 
 ### Users
+
 | column name | data type | details |
 |---|---|---|
 | id | integer | not null, primary key |
 | email | string | not null, unique |
+| username | string | not null, unique |
 | hashedPassword | bytea | not null |
 | firstName | string | not null |
 | lastName | string | not null |
-| location | string | not null |
 
-* has_many ratings
-* has_many reviews
-* has_many haveRead
-* has_many currentlyReading
-* has_many wantToRead
+* has_many Read
+* has_many CurrRead
+* has_many ToRead
+* belongs_to Book
 
 ### Books
+
 | column name | data type | details |
 |---|---|---|
 | id | integer | not null, primary key |
 | title | string | not null |
 | description | text | not null |
 | author | string | not null |
+| bookSeries | string | not null |
 | coverPhotoUrl | string | not null |
 
-* has_many ratings
-* has_many reviews
-* has_many haveRead
-* has_many currentlyReading
-* has_many wantToRead
+* has_many Read
+* has_many CurrRead
+* has_many ToRead
+* belongs_to User
 
-### Ratings
+### Read
+
 | column name | data type | details |
 |---|---|---|
 | id | integer | not null, primary key |
 | userId | integer | not null, foreign key |
 | bookId | integer | not null, foreign key |
-| score | float | not null |
+| shelfName | string | not null |
 
-* belongs_to users
-* belongs_to books
+* belongs_to User
+* belongs_to Book
 
-### Reviews
+### CurrRead
+
 | column name | data type | details |
 |---|---|---|
 | id | integer | not null, primary key |
 | userId | integer | not null, foreign key |
 | bookId | integer | not null, foreign key |
-| content | text | not null |
+| shelfName | string | not null |
 
-* belongs_to users
-* belongs_to books
+* belongs_to User
+* belongs_to Book
 
-### HaveRead
+### ToRead
+
 | column name | data type | details |
 |---|---|---|
 | id | integer | not null, primary key |
 | userId | integer | not null, foreign key |
 | bookId | integer | not null, foreign key |
+| shelfName | string | not null |
 
-* belongs_to users
-* belongs_to books
-
-### CurrentlyReading
-| column name | data type | details |
-|---|---|---|
-| id | integer | not null, primary key |
-| userId | integer | not null, foreign key |
-| bookId | integer | not null, foreign key |
-
-* belongs_to users
-* belongs_to books
-
-### WantToRead
-| column name | data type | details |
-|---|---|---|
-| id | integer | not null, primary key |
-| userId | integer | not null, foreign key |
-| bookId | integer | not null, foreign key |
-
-* belongs_to users
-* belongs_to books
+* belongs_to User
+* belongs_to Book
