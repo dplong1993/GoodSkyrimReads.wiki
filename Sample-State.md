@@ -1,195 +1,184 @@
-# Sample State
+## Sample State
 
 {
-+ entities: {
-  - users: {
 
-          1: {
+* entities: {
+
+  * session: {
+
+          user: {
               id: 1,
-              email: demo@example.com,
-              firstName: Demo,
-              lastName: User,
-              location: Somewhere, US
-              ratings: {1}
-              reviews: {1}
-              haveRead: {1}
-              currentlyReading: {1}
-              wantToRead: {1}
-          },
-          2: {
-              id: 1,
-              email: demo1@example.com,
-              firstName: Demo,
-              lastName: User2,
-              location: Somewhere, US
-              ratings: {2}
-              reviews: {2}
-              haveRead: {2}
-              currentlyReading: {2}
-              wantToRead: {2}
-          },
-          3: {
-              id: 1,
-              email: demo2@example.com,
-              firstName: Demo,
-              lastName: User3,
-              location: Somewhere, US
-              ratings: {3}
-              reviews: {3}
-              haveRead: {3}
-              currentlyReading: {3}
-              wantToRead: {3}
+              username: 'Demo-lition',
+              email: 'demo@user.io',
+              lastName: 'lition',
+              firstName: 'Demo',
+              createdAt: '2021-04-19T17:30:02.030Z',
+              updatedAt: '2021-04-19T17:30:02.030Z'
           }
       },
-  - books: {
 
-          1: {
-              id: 1,
-              title: 16 Accords of Madness, v. VI,
-              description: A tale of a duel between Sheogorath and Hircine,
-              author: Anonymous,
-              covorPhotoUrl: https://vignette.wikia.nocookie.net/elderscrolls/images/9/92/Book06.png/revision/latest/scale-to-width-down/350?cb=20120512211846,
-              ratings: {1}
-              reviews: {1}
-              haveRead: {1}
-              currentlyReading: {2}
-              wantToRead: {3}
-          },
-          2: {
-              id: 2,
-              title: 16 Accords of Madness, v. IX,
-              description: Sheogorath and Vaermina strike a bet.,
-              author: Anonymous,
-              covorPhotoUrl: https://vignette.wikia.nocookie.net/elderscrolls/images/9/92/Book06.png/revision/latest/scale-to-width-down/350?cb=20120512211846,
-              ratings: {2}
-              reviews: {2}
-              haveRead: {2}
-              currentlyReading: {3}
-              wantToRead: {1}
-          },
-          3: {
-              id: 3,
-              title: 16 Accords of Madness, v. XII,
-              description: Malacath's dealings with Sheogorath.,
-              author: Anonymous,
-              covorPhotoUrl: https://vignette.wikia.nocookie.net/elderscrolls/images/9/92/Book06.png/revision/latest/scale-to-width-down/350?cb=20120512211846,
-              ratings: {3}
-              reviews: {3}
-              haveRead: {3}
-              currentlyReading: {1}
-              wantToRead: {2}
-          },
-      },
-  - ratings: {
+  * books: [
 
-          1: {
+          {
               id: 1,
-              userId: 1,
-              bookId: 1,
-              score: 4.5,
+              title: '16 Accords of Madness, v. VI',
+              description: 'A tale of a duel between Sheogorath and Hircine.',
+              author: 'Anonymous',
+              bookSeries: '16 Accords of Madness',
+              coverPhotoUrl: 'https://goodskyrimreads.s3.us-east-2.amazonaws.com/Book06.png',
+              createdAt: '2021-04-19T17:30:02.050Z',
+              updatedAt: '2021-04-19T17:30:02.050Z'
           },
-          2: {
+          {
               id: 2,
-              userId: 2,
-              bookId: 2,
-              score: 3.5,
+              title: '16 Accords of Madness, v. IX',
+              description: 'Sheogorath and Vaermina strike a bet.',
+              author: 'Anonymous',
+              bookSeries: '16 Accords of Madness',
+              coverPhotoUrl: 'https://goodskyrimreads.s3.us-east-2.amazonaws.com/Book06.png',
+              createdAt: '2021-04-19T17:30:02.050Z',
+              updatedAt: '2021-04-19T17:30:02.050Z'
           },
-          3: {
+          {
               id: 3,
-              userId: 3,
-              bookId: 3,
-              score: 5.0,
+              title: '16 Accords of Madness, v. XII',
+              description: 'Malacath\'s dealings with Sheogorath.',
+              author: 'Anonymous',
+              bookSeries: '16 Accords of Madness',
+              coverPhotoUrl: 'https://goodskyrimreads.s3.us-east-2.amazonaws.com/Book06.png',
+              createdAt: '2021-04-19T17:30:02.050Z',
+              updatedAt: '2021-04-19T17:30:02.050Z'
           },
-      },
-  - reviews: {
+      ],
 
-          1: {
+  * currentBook: {
+
+          {
               id: 1,
-              userId: 1,
-              bookId: 1,
-              content: Great book would recommend!,
-          },
-          2: {
-              id: 2,
-              userId: 2,
-              bookId: 2,
-              content: Kinda crazy but the ending was good!,
-          },
-          3: {
-              id: 3,
-              userId: 3,
-              bookId: 3,
-              conent: I like this,
+              title: '16 Accords of Madness, v. VI',
+              description: 'A tale of a duel between Sheogorath and Hircine.',
+              author: 'Anonymous',
+              bookSeries: '16 Accords of Madness',
+              coverPhotoUrl: 'https://goodskyrimreads.s3.us-east-2.amazonaws.com/Book06.png',
+              createdAt: '2021-04-19T17:30:02.050Z',
+              updatedAt: '2021-04-19T17:30:02.050Z'
           },
       },
 
-  - haveRead: {
+  * shelves: {
 
-          1: {
-              id: 1,
-              userId: 1,
-              bookId: 1,
-          },
-          2: {
-              id: 2,
-              userId: 2,
-              bookId: 2,
-          },
-          3: {
-              id: 3,
-              userId: 3,
-              bookId: 3,
-          },
-      },
+          read: [
+              {
+                  id: 1,
+                  title: '16 Accords of Madness, v. VI',
+                  description: 'A tale of a duel between Sheogorath and Hircine.',
+                  author: 'Anonymous',
+                  bookSeries: '16 Accords of Madness',
+                  coverPhotoUrl: 'https://goodskyrimreads.s3.us-east-2.amazonaws.com/Book06.png',
+                  createdAt: '2021-04-19T17:30:02.050Z',
+                  updatedAt: '2021-04-19T17:30:02.050Z',
+                  Read: {
+                      userId: 1,
+                      bookId: 1,
+                      shelfName: 'read',
+                      createdAt: '2021-04-19T17:30:02.064Z',
+                      updatedAt: '2021-04-19T17:30:02.064Z'
+                  }
+              },
+              {
+                  id: 2,
+                  title: '16 Accords of Madness, v. IX',
+                  description: 'Sheogorath and Vaermina strike a bet.',
+                  author: 'Anonymous',
+                  bookSeries: '16 Accords of Madness',
+                  coverPhotoUrl: 'https://goodskyrimreads.s3.us-east-2.amazonaws.com/Book06.png',
+                  createdAt: '2021-04-19T17:30:02.050Z',
+                  updatedAt: '2021-04-19T17:30:02.050Z',
+                  Read: {
+                      userId: 1,
+                      bookId: 2,
+                      shelfName: 'read',
+                      createdAt: '2021-04-19T22:04:21.200Z',
+                      updatedAt: '2021-04-19T22:04:21.200Z'
+                  }
+              },
+        ],
 
-  - currentlyReading: {
+          toRead: [
+          {
+              id: 6,
+              title: '2920, vol 03 - First Seed\t',
+              description: 'Details the disaster of the attempted Imperial invasion of Mournhold, Morrowind by Emperor Reman III.',
+              author: 'Carlovac Townway',
+              bookSeries: '2920',
+              coverPhotoUrl: 'https://goodskyrimreads.s3.us-east-2.amazonaws.com/Book01.png',
+              createdAt: '2021-04-19T17:30:02.050Z',
+              updatedAt: '2021-04-19T17:30:02.050Z',
+              ToRead: {
+                  userId: 1,
+                  bookId: 6,
+                  shelfName: 'to-read',
+                  createdAt: '2021-04-19T22:05:53.788Z',
+                  updatedAt: '2021-04-19T22:05:53.788Z'
+              }
+          },
+          {
+              id: 12,
+              title: '2920, vol 09 - Hearth Fire',
+              description: 'Details Empress Tavia\'s agony and her suicide, Potentate Versidue Shaie convincing the emperor to sentence Rijja to death and Turala and Cassyr meeting a witch of the Skeffington Coven.',
+              author: 'Carlovac Townway',
+              bookSeries: '2920',
+              coverPhotoUrl: 'https://goodskyrimreads.s3.us-east-2.amazonaws.com/SpellTomeConjuration.png',
+              createdAt: '2021-04-19T17:30:02.050Z',
+              updatedAt: '2021-04-19T17:30:02.050Z',
+              ToRead: {
+                  userId: 1,
+                  bookId: 12,
+                  shelfName: 'to-read',
+                  createdAt: '2021-04-19T22:10:00.146Z',
+                  updatedAt: '2021-04-19T22:10:00.146Z'
+              }
+          }
+        ],
 
-          1: {
-              id: 1,
-              userId: 1,
-              bookId: 3,
+          currRead: [
+          {
+              id: 5,
+              title: '2920, vol 02 - Sun\'s Dawn',
+              description: 'Details one of Sotha Sil\'s lessons, Turala\'s exile and Molag Bal arriving to Gilverdale, as well as Almalexia discovering the city\'s destruction.',
+              author: 'Carlovac Townway',
+              bookSeries: '2920',
+              coverPhotoUrl: 'https://goodskyrimreads.s3.us-east-2.amazonaws.com/IllusionSkillBook.png',
+              createdAt: '2021-04-19T17:30:02.050Z',
+              updatedAt: '2021-04-19T17:30:02.050Z',
+              CurrRead: {
+                  userId: 1,
+                  bookId: 5,
+                  shelfName: 'curr-read',
+                  createdAt: '2021-04-19T22:03:00.331Z',
+                  updatedAt: '2021-04-19T22:03:00.331Z'
+              }
           },
-          2: {
-              id: 2,
-              userId: 2,
-              bookId: 1,
-          },
-          3: {
-              id: 3,
-              userId: 3,
-              bookId: 2,
-          },
-      },
-
-  - wantToRead: {
-
-          1: {
-              id: 1,
-              userId: 1,
-              bookId: 2,
-          },
-          2: {
-              id: 2,
-              userId: 2,
-              bookId: 3,
-          },
-          3: {
-              id: 3,
-              userId: 3,
-              bookId: 1,
-          },
-      },
+          {
+                  id: 7,
+                  title: '2920, vol 04 - Rain\'s Hand',
+                  description: 'Follows Sotha Sil and his initiates in their negotiation and dealings with Daedra after the destruction of Gilverdale by Molag Bal.',
+                  author: 'Carlovac Townway',
+                  bookSeries: '2920',
+                  coverPhotoUrl: 'https://goodskyrimreads.s3.us-east-2.amazonaws.com/RestorationSkillBook.png',
+                  createdAt: '2021-04-19T17:30:02.050Z',
+                  updatedAt: '2021-04-19T17:30:02.050Z',
+                  CurrRead: {
+                      userId: 1,
+                      bookId: 7,
+                      shelfName: 'curr-read',
+                      createdAt: '2021-04-19T22:09:34.048Z',
+                      updatedAt: '2021-04-19T22:09:34.048Z'
+                  }
+          }
+        ]
+     }
 
   }
 
-+auth: {
-
-        id: 1,
-        email: demo@example.com,
-        firstName: Demo,
-        lastName: User,
-        location: Somewhere, US
-        createdAt: 2020-08-31T20:22:22.211z,
-        updatedAt: createdAt: 2020-08-31T20:22:22.211z
-}
 }
